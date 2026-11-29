@@ -1,34 +1,19 @@
 import { useState, FormEvent } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  Github,
-  Linkedin,
-  CheckCircle,
-  AlertCircle,
-} from 'lucide-react';
-import SectionWrapper from '@/components/ui/SectionWrapper';
 import { resumeData } from '@/data/resume';
 const API_ENDPOINT = '/api/contact';
 
 const contactDetails = [
   {
-    icon: <Mail className="w-5 h-5" />,
     label: 'Email',
     value: resumeData.contact.email,
     href: `mailto:${resumeData.contact.email}`,
   },
   {
-    icon: <Phone className="w-5 h-5" />,
     label: 'Phone',
     value: resumeData.contact.phone,
     href: `tel:${resumeData.contact.phone}`,
   },
   {
-    icon: <MapPin className="w-5 h-5" />,
     label: 'Location',
     value: resumeData.contact.location,
     href: undefined,
@@ -103,247 +88,142 @@ export default function Contact() {
   };
 
   return (
-    <SectionWrapper id="contact">
-      {/* Section Header */}
-      <div className="text-center mb-16">
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-block text-xs font-semibold tracking-widest text-primary uppercase mb-4"
-        >
-          Get in Touch
-        </motion.span>
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="section-heading"
-        >
-          Let&apos;s{' '}
-          <span className="gradient-text">Connect</span>
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="section-subheading mx-auto"
-        >
-          Have a question or want to work together? I&apos;d love to hear from you.
-        </motion.p>
-      </div>
+    <section id="contact" className="section section--l">
+      <div className="container">
+        <div className="head">
+          <h2>Let&apos;s connect</h2>
+          <p className="lead">
+            Have a question or want to work together? I&apos;d love to hear from you.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        {/* Left: Contact Info */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="glass p-8 h-full">
-            <h3 className="text-xl font-semibold text-white mb-6">
-              Contact Information
-            </h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-8">
-              Feel free to reach out! I&apos;m always open to discussing new projects,
+        <div className="grid12">
+          <div className="contact__info">
+            <p>
+              Feel free to reach out. I&apos;m always open to discussing new projects,
               creative ideas, or opportunities to be part of your vision.
             </p>
 
-            <div className="space-y-4 mb-8">
+            <dl>
               {contactDetails.map((detail) => (
-                <div key={detail.label} className="flex items-start gap-4">
-                  <div className="p-2.5 rounded-xl bg-primary/10 shrink-0">
-                    <span className="text-primary">{detail.icon}</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5">
-                      {detail.label}
-                    </p>
+                <div key={detail.label}>
+                  <dt className="label">{detail.label}</dt>
+                  <dd>
                     {detail.href ? (
-                      <a
-                        href={detail.href}
-                        className="text-sm text-gray-300 hover:text-primary transition-colors"
-                      >
+                      <a href={detail.href} className="link">
                         {detail.value}
                       </a>
                     ) : (
-                      <p className="text-sm text-gray-300">{detail.value}</p>
+                      detail.value
                     )}
-                  </div>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            {/* Social Links */}
             <div>
-              <p className="text-xs text-gray-500 uppercase tracking-wider mb-3">
-                Social Profiles
-              </p>
-              <div className="flex gap-3">
-                <a
-                  href={resumeData.contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl glass glass-hover text-gray-400 hover:text-white transition-all duration-200"
-                  aria-label="GitHub"
-                >
-                  <Github className="w-5 h-5" />
+              <h4>Social profiles</h4>
+              <div className="links" style={{ marginTop: 'var(--space-sm)' }}>
+                <a href={resumeData.contact.github} target="_blank" rel="noopener noreferrer" className="link">
+                  GitHub
                 </a>
-                <a
-                  href={resumeData.contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl glass glass-hover text-gray-400 hover:text-white transition-all duration-200"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="w-5 h-5" />
+                <a href={resumeData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                  LinkedIn
                 </a>
-                <a
-                  href={`mailto:${resumeData.contact.email}`}
-                  className="p-3 rounded-xl glass glass-hover text-gray-400 hover:text-white transition-all duration-200"
-                  aria-label="Email"
-                >
-                  <Mail className="w-5 h-5" />
+                <a href={`mailto:${resumeData.contact.email}`} className="link">
+                  Email
                 </a>
               </div>
             </div>
           </div>
-        </motion.div>
 
-        {/* Right: Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <form onSubmit={handleSubmit} className="glass p-8" noValidate>
-            <h3 className="text-xl font-semibold text-white mb-6">
-              Send a Message
-            </h3>
+          <form onSubmit={handleSubmit} className="contact__form" noValidate aria-labelledby="form-title">
+            <h3 id="form-title">Send a message</h3>
 
-            <div className="space-y-4">
-              <div>
-                <label htmlFor="name" className="block text-xs text-gray-500 mb-1.5">
-                  Your Name
-                </label>
+            <div className="pair">
+              <div className="field">
+                <label htmlFor="name">Your name</label>
                 <input
                   type="text"
                   id="name"
+                  autoComplete="name"
                   value={formState.name}
                   onChange={(e) =>
                     setFormState({ ...formState, name: e.target.value })
                   }
                   required
-                  placeholder="John Doe"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-gray-600 text-sm outline-none focus:border-primary/30 focus:bg-white/[0.05] transition-all duration-200"
+                  className="input"
                 />
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-xs text-gray-500 mb-1.5">
-                  Your Email
-                </label>
+              <div className="field">
+                <label htmlFor="email">Your email</label>
                 <input
                   type="email"
                   id="email"
+                  autoComplete="email"
                   value={formState.email}
                   onChange={(e) =>
                     setFormState({ ...formState, email: e.target.value })
                   }
                   required
-                  placeholder="john@example.com"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-gray-600 text-sm outline-none focus:border-primary/30 focus:bg-white/[0.05] transition-all duration-200"
+                  className="input"
                 />
               </div>
+            </div>
 
-              <div>
-                <label htmlFor="subject" className="block text-xs text-gray-500 mb-1.5">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  value={formState.subject}
-                  onChange={(e) =>
-                    setFormState({ ...formState, subject: e.target.value })
-                  }
-                  required
-                  placeholder="Project Collaboration"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-gray-600 text-sm outline-none focus:border-primary/30 focus:bg-white/[0.05] transition-all duration-200"
-                />
-              </div>
+            <div className="field">
+              <label htmlFor="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                value={formState.subject}
+                onChange={(e) =>
+                  setFormState({ ...formState, subject: e.target.value })
+                }
+                required
+                placeholder="Project collaboration"
+                className="input"
+              />
+            </div>
 
-              <div>
-                <label htmlFor="message" className="block text-xs text-gray-500 mb-1.5">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  value={formState.message}
-                  onChange={(e) =>
-                    setFormState({ ...formState, message: e.target.value })
-                  }
-                  required
-                  rows={5}
-                  placeholder="Tell me about your project or opportunity..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-gray-600 text-sm outline-none focus:border-primary/30 focus:bg-white/[0.05] transition-all duration-200 resize-none"
-                />
-              </div>
+            <div className="field">
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                value={formState.message}
+                onChange={(e) =>
+                  setFormState({ ...formState, message: e.target.value })
+                }
+                required
+                rows={5}
+                placeholder="Tell me about your project or opportunity…"
+                className="input"
+              />
+            </div>
 
+            <div>
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-medium hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                aria-busy={status === 'sending'}
+                className="btn"
               >
-                {status === 'sending' ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : status === 'sent' ? (
-                  <>
-                    <CheckCircle className="w-4 h-4" />
-                    Message Sent!
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
+                {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
-
-              {/* Success toast */}
-              {status === 'sent' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm"
-                >
-                  <CheckCircle className="w-4 h-4 shrink-0" />
-                  Message sent successfully!
-                </motion.div>
-              )}
-
-              {/* Error toast */}
-              {status === 'error' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>
-                    {errorMessage || 'Unable to send message.'}
-                  </span>
-                </motion.div>
-              )}
             </div>
+
+            <p
+              className={`status${status === 'error' ? ' status--error' : status === 'sent' ? ' status--ok' : ''}`}
+              role="status"
+              aria-live="polite"
+            >
+              {status === 'sent' && 'Message sent successfully.'}
+              {status === 'error' && (errorMessage || 'Unable to send message.')}
+            </p>
           </form>
-        </motion.div>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

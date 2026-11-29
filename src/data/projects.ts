@@ -12,9 +12,9 @@ export const projects: Project[] = [
     keyFeatures: [
       'Real runtime tracing via Python sys.settrace() capturing every line, function call, and variable change',
       'Safe sandbox execution in Docker containers with strict resource limits and timeout',
-      'Deterministic failure analysis for 5 error types with confidence scores — no LLM required',
+      'Deterministic failure analysis for 5 error types with confidence scores, no LLM required',
       'Optional AI explanation layer using OpenAI or Gemini to translate debugging evidence into plain English',
-      'Interactive visual timeline with Monaco Editor — click any step to inspect state and source code',
+      'Interactive visual timeline with Monaco Editor: click any step to inspect state and source code',
       'Dark-themed debugging IDE with code editor, variable inspector, output console, and error display',
     ],
     challenges: [
@@ -185,7 +185,7 @@ export const projects: Project[] = [
   },
   {
     id: 'prok',
-    title: 'ProK – Professional Networking Platform',
+    title: 'ProK: Professional Networking Platform',
     shortDescription:
       'A LinkedIn-inspired professional networking platform featuring user profiles, posts, connections, and an interactive feed for professional collaboration.',
     detailedDescription:

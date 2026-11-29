@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { resumeData } from '@/data/resume';
 
 export default function Footer() {
@@ -9,83 +9,59 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/[0.06] bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
-          <div>
-            <a href="#home" className="text-xl font-bold gradient-text">
-              Abee!
-            </a>
-            <p className="mt-3 text-gray-400 text-sm leading-relaxed max-w-xs">
+    <footer className="footer">
+      <div className="container">
+        <div className="grid12">
+          <div className="footer__lead">
+            <p className="footer__statement">Open to opportunities</p>
+            <p className="footer__blurb">
               Software Developer passionate about building scalable web applications
               and AI-powered solutions.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Quick Links</h4>
-            <div className="grid grid-cols-2 gap-2">
-              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'].map(
-                (link) => (
-                  <a
-                    key={link}
-                    href={`#${link.toLowerCase()}`}
-                    className="text-sm text-gray-400 hover:text-white transition-colors"
-                  >
-                    {link}
-                  </a>
-                )
-              )}
+          <div className="footer__cols">
+            <div>
+              <h4>Quick links</h4>
+              <ul>
+                {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'].map((link) => (
+                  <li key={link}>
+                    <a href={`#${link.toLowerCase()}`} className="link">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Connect</h4>
-            <div className="flex gap-3">
-              <a
-                href={resumeData.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-gray-400 hover:text-white hover:border-primary/30 hover:bg-primary/10 transition-all duration-200"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-              <a
-                href={resumeData.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-gray-400 hover:text-white hover:border-primary/30 hover:bg-primary/10 transition-all duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a
-                href={`mailto:${resumeData.contact.email}`}
-                className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-gray-400 hover:text-white hover:border-primary/30 hover:bg-primary/10 transition-all duration-200"
-                aria-label="Email"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
+            <div>
+              <h4>Connect</h4>
+              <ul>
+                <li>
+                  <a href={resumeData.contact.github} target="_blank" rel="noopener noreferrer" className="link">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href={resumeData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${resumeData.contact.email}`} className="link">
+                    Email
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            Developed by <span className="text-primary">Abhinanth K K</span> &copy; {currentYear}
+        <div className="footer__base">
+          <p>
+            <a href="#home" className="link">Abee!</a> Developed by Abhinanth K K &copy; {currentYear}
           </p>
-
-          <button
-            onClick={scrollToTop}
-            className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-gray-400 hover:text-white hover:border-primary/30 transition-all duration-200"
-            aria-label="Scroll to top"
-          >
-            <ArrowUp className="w-4 h-4" />
+          <button type="button" onClick={scrollToTop} className="icon-btn" aria-label="Scroll to top">
+            <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>

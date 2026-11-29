@@ -12,11 +12,11 @@ import {
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="main">
       <Hero />
+      <Projects />
       <About />
       <Skills />
-      <Projects />
       <Experience />
       <Education />
       <Certifications />
